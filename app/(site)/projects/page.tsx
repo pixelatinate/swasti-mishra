@@ -23,6 +23,30 @@ const slideNotes: string[] = [
   "Thanks for your support the past few weeks!",
 ];
 
+// Earlier COSC 452 assignments that the Disco Fish final project grew out of.
+// Each step is a static page under public/cs452/.
+const labs: { name: string; steps: { label: string; path: string }[] }[] = [
+  {
+    name: "Lab 1, Basic WebGL2",
+    steps: [0, 1, 2, 3].map((n) => ({ label: `Step ${n}`, path: `lab1/step${n}` })),
+  },
+  {
+    name: "Lab 2, Shading and Basic GLSL",
+    steps: [0, 1, 2, 3, 4].map((n) => ({ label: `Step ${n}`, path: `lab2/step${n}` })),
+  },
+  {
+    name: "Midterm",
+    steps: [
+      { label: "Midterm", path: "midterm" },
+      { label: "Step 1", path: "midterm/step1" },
+    ],
+  },
+  {
+    name: "Lab 3, Texture Mapping in GLSL",
+    steps: [1, 2, 3, 4].map((n) => ({ label: `Step ${n}`, path: `lab3/step${n}` })),
+  },
+];
+
 const slides: Slide[] = slideNotes.map((notes, i) => ({
   src: `/images/datastax/slide-${String(i + 1).padStart(2, "0")}.png`,
   width: 1500,
@@ -49,7 +73,38 @@ export default function ProjectsPage() {
           skybox cube map as the environment. That same cube map, rendered onto an inside-out cube, is the
           background skybox itself.
         </p>
+        <p>
+          The{" "}
+          <a href="https://github.com/pixelatinate/disco-fish" style={{ fontWeight: 700 }}>
+            source code is on GitHub
+          </a>
+          . The goldfish model is{" "}
+          <a href="https://sketchfab.com/3d-models/goldfish-071e439aee854058946e537949bf665e">&ldquo;Goldfish&rdquo;</a>{" "}
+          by Jean-Christophe Sekinger and the bubble is{" "}
+          <a href="https://sketchfab.com/3d-models/bubble-db5b743912b54121ba84b2a4421e3478">&ldquo;Bubble&rdquo;</a>{" "}
+          by haisanberg, both licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        </p>
         <DiscoFishFrame />
+        <p>
+          Disco Fish grew out of a semester of smaller assignments, from a spinning sphere to a skybox and textured
+          models. Here&apos;s every step along the way, each opening in a new tab:
+        </p>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {labs.map((lab) => (
+            <li key={lab.name} style={{ marginBottom: "0.4em" }}>
+              <strong>{lab.name}:</strong>{" "}
+              {lab.steps.map((step, i) => (
+                <span key={step.path}>
+                  {i > 0 && " · "}
+                  <a href={`/cs452/${step.path}/index.html`} target="_blank" rel="noopener noreferrer">
+                    {step.label}
+                  </a>
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
       </PortfolioSection>
 
       <PortfolioSection
