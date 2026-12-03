@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Swasti Mishra | About & Contact",
-};
+  description: "Technical writer and software engineer in Seattle. Get in touch.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PortfolioSection from "@/components/PortfolioSection";
 import PortfolioGrid, { type PortfolioTile } from "@/components/PortfolioGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Swasti Mishra | Graphic Design",
-};
+  description: "Some of the graphic design work I've done, including social posts, a t-shirt and an awards design.",
+  path: "/graphic-design",
+});
 
 const edvoItems: PortfolioTile[] = [
   { type: "image", src: "/images/pay-attention.png", alt: "Edvo social post: Pay Attention", href: "https://www.instagram.com/p/CJkLbRjBmbS/", width: 1194, height: 1194 },

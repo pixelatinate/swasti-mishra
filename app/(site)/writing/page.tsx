@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Fragment } from "react";
 import Image from "next/image";
 import { getWritingLinks, type WritingLink } from "@/lib/sanity/client";
 import styles from "./writing.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Swasti Mishra | Writing",
-};
+  description: "Technical writing, including MATLAB reference pages and Databricks docs.",
+  path: "/writing",
+});
 
 export const revalidate = 60;
 

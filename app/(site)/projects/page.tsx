@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import PortfolioSection from "@/components/PortfolioSection";
 import SlideDeck, { type Slide } from "@/components/SlideDeck";
 import DiscoFishFrame from "@/components/DiscoFishFrame";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Swasti Mishra | Projects",
-};
+  description: "Some of the development projects I've worked on over the years.",
+  path: "/projects",
+});
 
 const slideNotes: string[] = [
   "Hi, everyone! I'm Swasti. I'm a rising senior at the University of Tennessee - Knoxville studying Computer Science, but I've been based in Boston this summer. These past ten weeks, I've been working with the Support Operations team, and it's been really pleasant. I've loved the culture and how helpful everyone has been. Closer to the beginning of this project, I reached out to a few of you [SMEs] for help with documentation, and everyone responded with a lot of warmth, and I really appreciated that. So I'm looking forward to sharing what I worked on with you all.",

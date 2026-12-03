@@ -3,6 +3,7 @@ import { Work_Sans, Sour_Gummy } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import ClickTracker from "@/components/ClickTracker";
+import { SITE_DESCRIPTION } from "@/lib/metadata";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -21,13 +22,13 @@ const sourGummy = Sour_Gummy({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.swasti-mishra.com"),
   title: "Swasti Mishra",
-  description: "Check out what I'm working on!⋆˙⟡",
+  description: SITE_DESCRIPTION,
   openGraph: {
     title: "Swasti Mishra",
     type: "website",
     url: "https://www.swasti-mishra.com",
-    images: ["https://swasti-mishra.com/images/card.png"],
-    description: "Check out what I'm working on!⋆˙⟡",
+    images: ["/images/card.png"],
+    description: SITE_DESCRIPTION,
   },
   icons: {
     icon: [

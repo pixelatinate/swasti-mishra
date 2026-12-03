@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PortfolioGrid, { type PortfolioTile } from "@/components/PortfolioGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Swasti Mishra | Illustration & Design",
-};
+  description: "I draw a little! Here are some of my favorites.",
+  path: "/illustration",
+});
 
 const items: PortfolioTile[] = [
   {
